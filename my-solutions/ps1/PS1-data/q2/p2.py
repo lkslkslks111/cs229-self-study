@@ -56,29 +56,14 @@ def lwlr(x_train, y_train, x, tau, theta=np.zeros((n, 1))):
 
 
 def plot_lwlr(X, y, tau, res):
-    """
-    绘制局部加权逻辑回归(LWLR)决策边界
-
-    X: 训练数据 (m,2)
-    y: 训练标签 或 (m,1)
-    tau: LWLR 带宽参数
-    res: 网格分辨率
-    lwlr: 调用 LWLR 的函数，返回 0/1 分类
-    """
     pred = np.zeros((res, res))
-
-    # 遍历网格每个点，计算 LWLR 预测
     for i in range(res):
         for j in range(res):
             x_query = np.array([[2*(i)/(res-1) - 1, 2*(j)/(res-1) - 1]])  # shape (1,2)
             pred[j, i] = lwlr(X, y, x_query, tau).item()
-
-    # 绘制预测结果
     plt.figure(figsize=(6,6))
     plt.imshow(pred, extent=[0, res, 0, res], origin='lower',
                cmap='coolwarm', vmin=-0.4, vmax=1.3)
-
-    # 绘制训练样本
     y = y.flatten()
     plt.scatter((res/2)*(1+X[y==0,0])+0.5, (res/2)*(1+X[y==0,1])+0.5, c='k', marker='o', label='y=0')
     plt.scatter((res/2)*(1+X[y==1,0])+0.5, (res/2)*(1+X[y==1,1])+0.5, c='k', marker='x', label='y=1')
@@ -88,6 +73,6 @@ def plot_lwlr(X, y, tau, res):
     plt.text(res/2 - res/7, res + res/20, f'tau = {tau}', fontsize=12)
     plt.show()
 
-# 使用示例（放在你的程序最后）
-
+plot_lwlr(x_train, y_train, tau=0.01, res=50)
+plot_lwlr(x_train, y_train, tau=0.05, res=50)
 plot_lwlr(x_train, y_train, tau=0.1, res=50)
