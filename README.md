@@ -72,4 +72,3 @@
 
 ---
 📅 开始日期 / Start Date：2025年10月4日  
-🎯 目标 / Goal：全面掌握机器学习的基础理论和实践应用 / *Master the fundamental theories and practical applications of machine learning*
